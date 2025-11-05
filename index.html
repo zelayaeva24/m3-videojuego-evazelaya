@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memoria de EVA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- PANTALLA INICIO -->
+  <section id="pantalla-inicio" class="pantalla activa">
+    <div class="bg-orb"></div>
+    <div class="inicio-wrap">
+      <!-- EVA ROSA (normal) -->
+      <div class="eva" id="eva">
+        <div class="eva-head">
+          <div class="eva-eye eva-eye-left"></div>
+          <div class="eva-eye eva-eye-right"></div>
+          <div class="eva-mouth"></div>
+        </div>
+        <div class="eva-body"></div>
+        <div class="eva-arm eva-arm-left"></div>
+        <div class="eva-arm eva-arm-right"></div>
+        <div class="eva-leg eva-leg-left"></div>
+        <div class="eva-leg eva-leg-right"></div>
+        <div class="eva-bubble" id="evaBubble">Hola humano 👋, soy EvaBot…</div>
+      </div>
+
+      <div class="inicio-texto">
+        <h1 id="typeText" class="titulo">
+          Bienvenido al Sistema de Memoria de <span>EVA</span>
+        </h1>
+        <div class="info-box">
+          Recuperá <b>4 pares</b> en <b>40 segundos</b>. Tenés <b>3 intentos</b>: si te equivocás 3 veces o se termina el tiempo, la alarma se activa.
+        </div>
+        <p id="best-score" class="best-score">Mejor marca: todavía no hay registro 💾</p>
+        <button id="btn-iniciar" class="btn btn-primary">Comencemos a jugar</button>
+      </div>
+    </div>
+
+    <!-- voz opcional -->
+    <audio id="eva-voice" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7169d34fb1.mp3?filename=futuristic-female-voice-185271.mp3" preload="auto"></audio>
+  </section>
+
+  <!-- PANTALLA JUEGO -->
+  <section id="pantalla-juego" class="pantalla">
+    <header class="hud">
+      <div class="hud-item">Pares: <span id="hud-pares">0</span>/4</div>
+      <div class="hud-item" id="hud-tiempo">Tiempo: <span id="hud-segundos">40</span>s</div>
+      <div class="hud-item">Intentos: <span id="hud-intentos">3</span>/3</div>
+      <div class="hud-item hud-estado"><span id="hud-estado-texto">Recuperando…</span></div>
+    </header>
+
+    <div class="progress-shell">
+      <div id="progress" class="progress"></div>
+    </div>
+
+    <div id="tablero" class="tablero"></div>
+
+    <div id="alerta-tiempo" class="alerta-tiempo">¡Quedan 5 segundos!</div>
+  </section>
+
+  <!-- PANTALLA GANASTE -->
+  <section id="pantalla-ganaste" class="pantalla overlay overlay-win">
+    <div class="overlay-card win-card">
+      <h2>¡Desafío superado!</h2>
+      <p>Eva recuperó esta parte de su memoria.</p>
+      <p id="nuevo-record" class="record-msg"></p>
+      <div class="overlay-btns">
+        <button id="win-inicio" class="btn btn-primary">Volver al inicio</button>
+        <button id="win-retry" class="btn btn-secondary">Reintentar</button>
+      </div>
+    </div>
+    <div id="confetti"></div>
+  </section>
+
+  <!-- PANTALLA PERDISTE -->
+  <section id="pantalla-perdiste" class="pantalla overlay overlay-lose">
+    <!-- halo rojo -->
+    <div class="alert-halo"></div>
+
+    <!-- EVA ROJA ENOJADA -->
+    <div class="eva-angry">
+      <div class="eva-angry-head">
+        <div class="eva-angry-eye eva-angry-eye-left"></div>
+        <div class="eva-angry-eye eva-angry-eye-right"></div>
+        <div class="eva-angry-mouth"></div>
+      </div>
+      <div class="eva-angry-body"></div>
+      <div class="eva-angry-arm eva-angry-arm-left"></div>
+      <div class="eva-angry-arm eva-angry-arm-right"></div>
+      <div class="eva-angry-leg eva-angry-leg-left"></div>
+      <div class="eva-angry-leg eva-angry-leg-right"></div>
+    </div>
+
+    <div class="overlay-card lose-card">
+      <h2>¡ALERTA CRÍTICA!</h2>
+      <p>Se agotó el tiempo o usaste los 3 intentos.</p>
+      <div class="overlay-btns">
+        <button id="lose-inicio" class="btn btn-primary">Volver al inicio</button>
+        <button id="lose-retry" class="btn btn-danger">Reintentar</button>
+      </div>
+    </div>
+
+    <!-- sonido de alerta (poné tu mp3 en /sounds si querés que suene) -->
+    <audio id="alert-sound" src="sounds/alerta.mp3" preload="auto"></audio>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
